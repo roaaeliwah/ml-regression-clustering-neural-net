@@ -1,7 +1,9 @@
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (accuracy_score, precision_recall_fscore_support,
                              confusion_matrix, classification_report)
+
 
 SEED = 42
 
@@ -42,3 +44,20 @@ def classification_metrics(y_true, y_pred, name="", show=True):
     return {"model": name, "accuracy": acc, "precision": p,
             "recall": r, "f1": f,
             "confusion": confusion_matrix(y_true, y_pred)}
+
+def find_elbow(curve):
+    n_points = len(curve)
+    all_coords = np.vstack((np.arange(n_points), curve)).T
+
+    first_point = all_coords[0]
+    line_vec = all_coords[-1] - first_point
+    line_vec_norm = line_vec / np.linalg.norm(line_vec)
+
+    vec_from_first = all_coords - first_point
+    scalar_proj = np.dot(vec_from_first, line_vec_norm)
+    proj_onto_line = np.outer(scalar_proj, line_vec_norm)
+
+    vec_to_line = vec_from_first - proj_onto_line
+    dist_to_line = np.linalg.norm(vec_to_line, axis=1)
+
+    return np.argmax(dist_to_line)
