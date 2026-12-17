@@ -5,6 +5,7 @@ from sklearn.metrics import (accuracy_score, precision_recall_fscore_support,
 
 SEED = 42
 
+# -------------- helpers ----------------
 def split_70_15_15(X, y, stratify=False):
     X_train, X_tmp, y_train, y_tmp = train_test_split(
         X, y, test_size=0.3, random_state=SEED, stratify=y if stratify else None
@@ -15,6 +16,14 @@ def split_70_15_15(X, y, stratify=False):
     )
     return X_train, X_validate, X_test, y_train, y_validate, y_test
 
+#------------ problem1 ----------------------------
+def load_housing(path="data/California_Houses.csv"):
+    df = pd.read_csv(path)
+    X = df.drop(columns=["Median_House_Value"])
+    y = df["Median_House_Value"]
+    return split_70_15_15(X, y)
+
+#------------ problem2 -----------------------
 def load_gtzan(path="data/features_30_sec.csv"):
     df = pd.read_csv(path).drop(columns=["filename", "length"])
     X = df.drop(columns=["label"])
