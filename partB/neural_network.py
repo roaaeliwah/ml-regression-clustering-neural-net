@@ -12,6 +12,7 @@ class NumpyMLP:
         self.b = []
         # n_in: all layers except last, n_out: all layers except first
         for n_in, n_out in zip(sizes[:-1], sizes[1:]):
+            # He initialization to prevent values from shrinking toward 0 or increasing greatly
             self.W.append(rng.normal(0, np.sqrt(2 / n_in), size=(n_out, n_in)))
             self.b.append(np.zeros((n_out, 1)))
 
@@ -36,11 +37,14 @@ class NumpyMLP:
 
     def backward(self, Y):
         batch_len = Y.shape[0]
+        # entry: neurons in this layer × inputs to this layer
         dW = [None] * len(self.W)  # dj/dw, how each weight should change
         db = [None] * len(self.b)  # dj/db
 
+        # output error
         dZ = self.A[-1] - Y.T
         for l in reversed(range(len(self.W))):
+            # the current layer's error times the transposed input of that layer
             dW[l] = dZ @ self.A[l].T / batch_len
             db[l] = dZ.mean(axis=1, keepdims=True)
 

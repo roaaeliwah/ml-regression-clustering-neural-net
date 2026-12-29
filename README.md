@@ -79,7 +79,7 @@ Start Jupyter from the project root, open a notebook and run its cells in order:
 jupyter notebook
 ```
 
-The notebooks use relative paths such as `../data`, so their working directory must be the folder they are in. Jupyter does this by default.
+The notebooks find the project root themselves, so they also work in editors that start the kernel in a different project folder.
 
 **The tuning cell in `lab3_partB.ipynb` is slow** because it trains 3,060 networks. To get only the final network, skip that cell and the plotting cell after it. Then, in the "Chosen network" cell, replace the `best = min(...)` line with:
 
